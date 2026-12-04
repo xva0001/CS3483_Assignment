@@ -12,13 +12,13 @@ export const fnDraw = (p: p5) => {
         eh.setP5(p)
 
         eh.renderImageHook()
-        eh.setP5(p)
+        
         eh.renderVideoHook()
-        eh.setP5(p)
+        
         eh.preRunHook()
-        eh.setP5(p)
+        
         eh.onRunHook()
-        eh.setP5(p)
+        
         eh.postRunHook()
 }
 // const fnMapImagePoint = (p: p5, x: number, y: number) => {

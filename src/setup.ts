@@ -3,6 +3,9 @@ import p5 from "p5";
 import img from "./assets/testing.jpg"
 import { EventHook } from "./EventHookByKey";
 import { IFDEventHanlder } from "./IFDEventHandler";
+import { ViewEventHanlder } from "./ViewEventHanlder";
+import { MagnifyEventHandler } from "./MagnifyingEventHanlder";
+import { PoseEventHanlder } from "./PoseEventHanlder";
 
 
 let vi :p5.Element ;
@@ -23,7 +26,7 @@ export const fnSetup = async (p:p5)=>{
     p.createCanvas(tgimg.width*2 ,tgimg.height)
     p.image(tgimg,0,0)  
     await fnMLSetUp(p,tgimg)
-    fnEventSetUp(p)
+    await fnEventSetUp(p)
 
 }
 
@@ -49,11 +52,23 @@ const fnMLSetUp = async (p:p5,img:p5.Image)=>{
 }
 
 
-const fnEventSetUp=(p:p5)=>{
+const fnEventSetUp=async(p:p5)=>{
+    const poseEventHanlder = new PoseEventHanlder(p)
+
+    await poseEventHanlder.initBodyPose()
+
     eventHookArray.push(new IFDEventHanlder(p))
+    eventHookArray.push(new ViewEventHanlder(p))
+    eventHookArray.push(new MagnifyEventHandler(p))
+    eventHookArray.push(poseEventHanlder)
 
 }
-
+export interface AppContext {
+    p: p5
+    img: p5.Image
+    video: p5.Element
+    getHands: () => any[]
+}
 
 
 export {hands as global_hand_p5}
