@@ -6,7 +6,7 @@ import { global_hand_p5, global_Img_p5, global_Video_p5 } from "./setup";
 
 export class ViewEventHanlder extends EventHook {
     private blurredImg: any = null;
-    private boxSize = 120; 
+    //private boxSize = 120; 
     private radius = 60;
     renderImageHook() {
         if (!global_Img_p5) return;
@@ -14,17 +14,17 @@ export class ViewEventHanlder extends EventHook {
         
         if (!this.blurredImg) {
             this.blurredImg = global_Img_p5.get();
-            this.blurredImg.filter(this.p.BLUR, 6); 
+            this.blurredImg.filter(this.p5Obj.BLUR, 6); 
         }
 
-        this.p.push();
-        this.p.resetMatrix();
-        this.p.image(this.blurredImg, 0, 0);
-        this.p.pop();
+        this.p5Obj.push();
+        this.p5Obj.resetMatrix();
+        this.p5Obj.image(this.blurredImg, 0, 0);
+        this.p5Obj.pop();
     }
 
     onRunHook() {
-        const p = this.p;
+        const p = this.p5Obj;
         if (!global_Img_p5 || !global_Video_p5 || !global_hand_p5 || global_hand_p5.length === 0) return;
 
         const pe = global_hand_p5[0].keypoints[8];
@@ -43,13 +43,13 @@ export class ViewEventHanlder extends EventHook {
         const imgY = pe.y;
 
 
-        const half = this.boxSize / 2;
-        const x1 = p.constrain(imgX - half, 0, global_Img_p5.width);
-        const y1 = p.constrain(imgY - half, 0, global_Img_p5.height);
-        const x2 = p.constrain(imgX + half, 0, global_Img_p5.width);
-        const y2 = p.constrain(imgY + half, 0, global_Img_p5.height);
-        const w = x2 - x1;
-        const h = y2 - y1;
+        // const half = this.boxSize / 2;
+        // const x1 = p.constrain(imgX - half, 0, global_Img_p5.width);
+        // const y1 = p.constrain(imgY - half, 0, global_Img_p5.height);
+        // const x2 = p.constrain(imgX + half, 0, global_Img_p5.width);
+        // const y2 = p.constrain(imgY + half, 0, global_Img_p5.height);
+        // const w = x2 - x1;
+        // const h = y2 - y1;
 
         p.push();
         p.resetMatrix();

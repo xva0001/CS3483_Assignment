@@ -54,7 +54,7 @@ export class PoseEventHanlder extends EventHook {
     }
 
     onRunHook() {
-        const p = this.p;
+        const p = this.p5Obj;
         if (!global_Img_p5 || !global_Video_p5) return;
 
         if (!global_hand_p5 || global_hand_p5.length === 0) return;

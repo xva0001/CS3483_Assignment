@@ -24,12 +24,12 @@ export {fnGetModeNumber as getCurrentModeNumber}
 export { keyPressed as EventKeyPressed }
 
 export class EventHook {
-    p: p5;
+    p5Obj: p5;
     constructor(p1: p5) {
-        this.p = p1
+        this.p5Obj = p1
     }
     setP5(p1:p5){
-        this.p =p1
+        this.p5Obj =p1
     }
 
     getCurrentMode(){
@@ -49,14 +49,14 @@ export class EventHook {
     }
 
     renderImageHook(){
-        this.p.push()
-        this.p.resetMatrix()
-        this.p.image(global_Img_p5, 0, 0)
-        this.p.pop()
+        this.p5Obj.push()
+        this.p5Obj.resetMatrix()
+        this.p5Obj.image(global_Img_p5, 0, 0)
+        this.p5Obj.pop()
 
     }
     setCoordiateZeroToVideo() {
-        this.p.translate(global_Img_p5.width * 2, 0)
+        this.p5Obj.translate(global_Img_p5.width * 2, 0)
     }
 
     // 影片區塊真正使用的座標系：原點移到右半邊，並水平鏡像。
@@ -64,12 +64,12 @@ export class EventHook {
     // 否則呼叫 setCoordiateZeroToVideo() 之後再畫，x 會落在 2*width 之外（畫布外）。
     setVideoCoordinateSystem() {
         this.setCoordiateZeroToVideo()
-        this.p.scale(-1, 1)
+        this.p5Obj.scale(-1, 1)
     }
 
     renderVideoHook() {
         
-        let p = this.p
+        let p = this.p5Obj
         p.push()
         this.setVideoCoordinateSystem()
         p.image(global_Video_p5, 0, 0)

@@ -9,7 +9,7 @@ export class MagnifyEventHandler extends EventHook {
     private sensitivty = 0.015
 
     onRunHook() {
-        const p = this.p;
+        const p = this.p5Obj;
         if (!global_Img_p5 || !global_Video_p5 || !global_hand_p5 || global_hand_p5.length === 0) return;
 
         const thumb = global_hand_p5[0].keypoints[4]; 
@@ -34,12 +34,12 @@ export class MagnifyEventHandler extends EventHook {
         
         const mx = (tx + ix) / 2;
         const my = (ty + iy) / 2;
-        const dist = p.dist(tx, ty, ix, iy);
+        const dist_two = p.dist(tx, ty, ix, iy);
 
         
         let zoom = 1;
-        if (dist > this.minThreshold) {
-            zoom = p.constrain(1 + (dist - this.minThreshold) * this.sensitivty, 1, this.maxZoom);
+        if (dist_two > this.minThreshold) {
+            zoom = p.constrain(1 + (dist_two - this.minThreshold) * this.sensitivty, 1, this.maxZoom);
         }
 
         p.push();
